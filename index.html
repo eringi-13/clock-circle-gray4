@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Clock</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: transparent;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .clock {
+      width: 180px;
+      height: 180px;
+      background-color: #2b2b2b;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .time {
+      font-family: 'Courier New', Consolas, monospace;
+      font-size: 28px;
+      font-weight: bold;
+      color: #ffffff;
+      letter-spacing: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .divider {
+      width: 100px;
+      height: 1px;
+      background-color: #ffffff;
+      margin: 8px 0;
+      opacity: 0.6;
+    }
+    .date {
+      font-family: 'Courier New', Consolas, monospace;
+      font-size: 11px;
+      color: #ffffff;
+      letter-spacing: 1px;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+  <div class="clock">
+    <div class="time" id="clock">00:00:00</div>
+    <div class="divider"></div>
+    <div class="date" id="date">2026.01.18.Sun</div>
+  </div>
+  <script>
+    const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+    function updateClock() {
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}`;
+
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      const day = String(now.getDate()).padStart(2, '0');
+      const weekday = weekdays[now.getDay()];
+      document.getElementById('date').textContent = `${year}.${month}.${day}.${weekday}`;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
